@@ -1,0 +1,21 @@
+[package]
+name = "rust-netprobe"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Fast, dependency-free TCP port prober with concurrent probes and JSON output."
+authors = ["Cole Scott"]
+license = "MIT"
+keywords = ["networking", "cli", "tcp", "port-scanner"]
+categories = ["command-line-utilities", "network-programming"]
+
+[[bin]]
+name = "netprobe"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
